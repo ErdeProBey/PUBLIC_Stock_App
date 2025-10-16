@@ -1,0 +1,39 @@
+@page
+@model IndexModel
+@{
+    Layout = "_Layout"; 
+    ViewData["Title"] = "Voorraad";
+}
+
+    <h1>Voorraad Overzicht</h1>
+    
+    @if (Model.Voorraad.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Product Naam</th>
+                    <th>Beschrijving</th>
+                    <th>Voorraad</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Voorraad)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@(string.IsNullOrEmpty(item.Description) ? "-" : item.Description)</td>
+                    <td>@item.Voorraad</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div style="text-align: center; padding: 2rem; color: #666;">
+            <h3>Geen voorraad gevonden</h3>
+            <p>Er zijn nog geen producten toegevoegd aan de voorraad.</p>
+            <a href="/Producten" class="btn">Producten toevoegen</a>
+        </div>
+    }

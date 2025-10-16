@@ -1,0 +1,23 @@
+@page
+@model EmailsModel
+@{
+    ViewData["Title"] = "Emails";
+}
+<h1>Emails</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Emailadres</th>
+            <th>Notities</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var e in Model.Emails)
+    {
+        <tr>
+            <td>@e.Address</td>
+            <td>@(string.IsNullOrEmpty(e.Notes) ? "-" : e.Notes)</td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,26 @@
+@page
+@model WebsitesModel
+@{
+    ViewData["Title"] = "Websites";
+}
+
+<h1>Websites</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Naam</th>
+            <th>URL</th>
+            <th>Notities</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var w in Model.Websites)
+    {
+        <tr>
+            <td>@w.Name</td>
+            <td><a href="@w.Url" target="_blank">@w.Url</a></td>
+            <td>@(string.IsNullOrEmpty(w.Notes) ? "-" : w.Notes)</td>
+        </tr>
+    }
+    </tbody>
+</table>

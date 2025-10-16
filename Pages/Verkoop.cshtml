@@ -1,0 +1,32 @@
+@page
+@model VerkoopModel
+@{
+    ViewData["Title"] = "Verkoop";
+}
+
+<h1>Verkoop</h1>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Naam</th>
+            <th>Verkoopprijs</th>
+            <th>Aantal verkocht</th>
+            <th>Locatie</th>
+            <th>Datum</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var pv in Model.Verkopen)
+    {
+        <tr>
+            <td>@pv.Product?.SKU</td>
+            <td>@pv.Product?.Name</td>
+            <td>@pv.VerkoopPrijs</td>
+            <td>@pv.AantalVerkocht</td>
+            <td>@pv.VerkoopLocatie</td>
+            <td>@pv.VerkoopDatum.ToShortDateString()</td>
+        </tr>
+    }
+    </tbody>
+</table>

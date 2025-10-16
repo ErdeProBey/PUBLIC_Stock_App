@@ -1,0 +1,31 @@
+@page
+@model AddressesModel
+@{
+    ViewData["Title"] = "Adressen";
+}
+<h1>Adressen</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Naam</th>
+            <th>Straat</th>
+            <th>Huisnummer</th>
+            <th>Postcode</th>
+            <th>Stad</th>
+            <th>Land</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model.Addresses)
+    {
+        <tr>
+            <td>@a.Name</td>
+            <td>@(string.IsNullOrEmpty(a.Street) ? "-" : a.Street)</td>
+            <td>@(string.IsNullOrEmpty(a.HouseNumber) ? "-" : a.HouseNumber)</td>
+            <td>@(string.IsNullOrEmpty(a.PostalCode) ? "-" : a.PostalCode)</td>
+            <td>@(string.IsNullOrEmpty(a.City) ? "-" : a.City)</td>
+            <td>@(string.IsNullOrEmpty(a.Country) ? "-" : a.Country)</td>
+        </tr>
+    }
+    </tbody>
+</table>

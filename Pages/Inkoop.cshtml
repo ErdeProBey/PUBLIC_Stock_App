@@ -1,0 +1,40 @@
+@page
+@model InkoopModel
+@{
+    ViewData["Title"] = "Inkoop";
+}
+
+<h1>Inkoop</h1>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Naam</th>
+            <th>Prijs</th>
+            <th>Website</th>
+            <th>Betaalmethode</th>
+            <th>Email</th>
+            <th>Adres</th>
+            <th>Aantal</th>
+            <th>Locatie</th>
+            <th>Datum</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var pi in Model.Inkopen)
+    {
+        <tr>
+            <td>@pi.Product?.SKU</td>
+            <td>@pi.Product?.Name</td>
+            <td>@pi.Price</td>
+            <td>@pi.Website?.Name</td>
+            <td>@pi.PaymentMethod?.Name</td>
+            <td>@pi.Email?.Address</td>
+            <td>@pi.Address?.Name</td>
+            <td>@pi.Quantity</td>
+            <td>@pi.Location</td>
+            <td>@pi.PurchaseDate?.ToShortDateString()</td>
+        </tr>
+    }
+    </tbody>
+</table>

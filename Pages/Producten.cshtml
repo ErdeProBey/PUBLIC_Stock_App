@@ -1,0 +1,26 @@
+@page
+@model ProductenModel
+@{
+    ViewData["Title"] = "Producten";
+}
+
+<h1>Producten</h1>
+<table>
+    <thead>
+        <tr>
+            <th>SKU</th>
+            <th>Naam</th>
+            <th>Beschrijving</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Producten)
+    {
+        <tr>
+            <td>@p.SKU</td>
+            <td>@p.Name</td>
+            <td>@p.Description</td>
+        </tr>
+    }
+    </tbody>
+</table>

@@ -1,0 +1,23 @@
+@page
+@model PaymentMethodsModel
+@{
+    ViewData["Title"] = "Betaalmethodes";
+}
+<h1>Betaalmethodes</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Naam</th>
+            <th>Notities</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var pm in Model.PaymentMethods)
+    {
+        <tr>
+            <td>@pm.Name</td>
+            <td>@(string.IsNullOrEmpty(pm.Notes) ? "-" : pm.Notes)</td>
+        </tr>
+    }
+    </tbody>
+</table>
